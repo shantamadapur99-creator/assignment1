@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume Page</title>
+
+<!-- html2pdf.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        background: #f5f7fa;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 800px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }ss
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    h3 {
+        margin-top: 25px;
+        color: #444;
+    }
+
+    p, li {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    ul {
+        padding-left: 20px;
+    }
+
+    .download-btn {
+        display: block;
+        width: fit-content;
+        padding: 12px 25px;
+        background: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        margin: 30px auto 0;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .download-btn:hover {
+        background: #1f7a33;
+    }
+
+    .back-btn {
+        display: block;
+        width: fit-content;
+        padding: 10px 20px;
+        background: #555;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        margin: 20px auto 0;
+    }
+
+    .back-btn:hover {
+        background: #333;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container" id="resumeContent">
+    <h2>Resume</h2>
+	
+	
+<h3>Personal Details</h3>
+    <ul>
+        <li><strong>Name:</strong> Shantavva Shivappa Madapur</li>
+        <li><strong>Email:</strong> shantamadapur99@gmail.com</li>
+        <li><strong>Contact:</strong>7676466612</li>
+        <li><strong>Address:</strong>kadakol jamakhandi</li>
+    </ul>
+    <h3>Profile Summary</h3>
+    <p>Basic knowledge HTML, CSS, Java and python.</p>
+
+    <h2>Education</h2>
+      <ul>
+        <li>BE in Computer Science and Engineering - Maratha Mandals Engineerung College Belagavi</li>
+        <li>PUC - tungal science composite pu college jamakhandi</li>
+      </ul>
+
+    <h3>Skills</h3>
+    <ul>
+        <li>HTML, CSS, Java</li>
+        <li>MySQL, MongoDB</li>
+        <li> GitHub,python</li>
+    </ul>
+
+    <h3>certificates</h3>
+    <ul>
+        <li>IBM SKILLS</li>
+        <li>ARTIFICIAL INTELLIGENCE </li>
+    </ul>
+</div>
+
+<!-- Working Download Button -->
+<a class="download-btn" onclick="generatePDF()">Download Resume PDF</a>
+
+<!-- Back to Profile -->
+<a class="back-btn" href="index.html">Back to Profile</a>
+
+
+<!-- JavaScript: Convert HTML to PDF -->
+<script>
+function generatePDF() {
+    const resume = document.getElementById("resumeContent");
+
+    const options = {
+        margin: 0.5,
+        filename: 'resume.pdf',
+        image: { type: 'jpeg', quality: 1 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().from(resume).set(options).save();
+}
+</script>
+
+</body>
+</html>
